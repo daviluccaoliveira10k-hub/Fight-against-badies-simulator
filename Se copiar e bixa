@@ -1,0 +1,143 @@
+-- ⚡ GO HUB - CRIADO POR VOCÊ ⚡
+-- SERVIÇOS
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local Player = Players.LocalPlayer
+local PlayerGui = Player:WaitForChild("PlayerGui")
+
+-- ==============================================
+-- CONFIGURAÇÕES E VALORES EXATOS
+-- ==============================================
+-- Auto Farm Force
+local AutoFarmAtivado = false
+local ArgsAutoFarm = {
+	20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+}
+
+-- Auto Win
+local AutoWinAtivado = false
+local ArgsAutoWin = {
+	2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+}
+
+local Intervalo = 0.1 -- Velocidade do spam
+
+-- ====================== CRIAÇÃO DA GUI - GO HUB ======================
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "GoHub"
+ScreenGui.Parent = PlayerGui
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ScreenGui.ResetOnSpawn = false
+
+-- FUNDO PRINCIPAL
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+MainFrame.BorderSizePixel = 0
+MainFrame.Position = UDim2.new(0.05, 0, 0.3, 0)
+MainFrame.Size = UDim2.new(0, 220, 0, 170)
+MainFrame.Active = true
+MainFrame.Draggable = true -- ✅ ARRASTÁVEL
+
+local UICorner = Instance.new("UICorner")
+UICorner.CornerRadius = UDim.new(0, 10)
+UICorner.Parent = MainFrame
+
+-- BARRA DE TÍTULO COM O NOME
+local TitleBar = Instance.new("Frame")
+TitleBar.Name = "TitleBar"
+TitleBar.Parent = MainFrame
+TitleBar.BackgroundColor3 = Color3.fromRGB(40, 120, 255)
+TitleBar.BorderSizePixel = 0
+TitleBar.Size = UDim2.new(1, 0, 0, 35)
+
+local UICornerTitle = Instance.new("UICorner")
+UICornerTitle.CornerRadius = UDim.new(0, 10)
+UICornerTitle.Parent = TitleBar
+
+local Titulo = Instance.new("TextLabel")
+Titulo.Name = "Titulo"
+Titulo.Parent = TitleBar
+Titulo.BackgroundTransparency = 1
+Titulo.Size = UDim2.new(1, 0, 1, 0)
+Titulo.Font = Enum.Font.GothamBold
+Titulo.Text = "🔥 GO HUB 🔥" -- ✅ NOME QUE VOCÊ QUISER
+Titulo.TextColor3 = Color3.new(1,1,1)
+Titulo.TextSize = 16
+
+-- ==============================================
+-- BOTÃO 1: AUTO FARM FORCE
+-- ==============================================
+local ToggleFarm = Instance.new("TextButton")
+ToggleFarm.Name = "ToggleFarm"
+ToggleFarm.Parent = MainFrame
+ToggleFarm.BackgroundColor3 = Color3.fromRGB(180, 0, 0)
+ToggleFarm.BorderSizePixel = 0
+ToggleFarm.Position = UDim2.new(0.1, 0, 0.32, 0)
+ToggleFarm.Size = UDim2.new(0.8, 0, 0, 40)
+ToggleFarm.Font = Enum.Font.GothamBold
+ToggleFarm.Text = "AUTO FARM FORCE"
+ToggleFarm.TextColor3 = Color3.new(1,1,1)
+ToggleFarm.TextSize = 14
+
+local UICornerFarm = Instance.new("UICorner")
+UICornerFarm.CornerRadius = UDim.new(0, 8)
+UICornerFarm.Parent = ToggleFarm
+
+-- ==============================================
+-- BOTÃO 2: AUTO WIN
+-- ==============================================
+local ToggleWin = Instance.new("TextButton")
+ToggleWin.Name = "ToggleWin"
+ToggleWin.Parent = MainFrame
+ToggleWin.BackgroundColor3 = Color3.fromRGB(180, 0, 0)
+ToggleWin.BorderSizePixel = 0
+ToggleWin.Position = UDim2.new(0.1, 0, 0.68, 0)
+ToggleWin.Size = UDim2.new(0.8, 0, 0, 40)
+ToggleWin.Font = Enum.Font.GothamBold
+ToggleWin.Text = "AUTO WIN"
+ToggleWin.TextColor3 = Color3.new(1,1,1)
+ToggleWin.TextSize = 14
+
+local UICornerWin = Instance.new("UICorner")
+UICornerWin.CornerRadius = UDim.new(0, 8)
+UICornerWin.Parent = ToggleWin
+
+-- ====================== LÓGICA DOS BOTÕES ======================
+ToggleFarm.MouseButton1Click:Connect(function()
+    AutoFarmAtivado = not AutoFarmAtivado
+    ToggleFarm.BackgroundColor3 = AutoFarmAtivado and Color3.fromRGB(0, 180, 0) or Color3.fromRGB(180, 0, 0)
+    ToggleFarm.Text = AutoFarmAtivado and "FARM ATIVADO" or "AUTO FARM FORCE"
+end)
+
+ToggleWin.MouseButton1Click:Connect(function()
+    AutoWinAtivado = not AutoWinAtivado
+    ToggleWin.BackgroundColor3 = AutoWinAtivado and Color3.fromRGB(0, 180, 0) or Color3.fromRGB(180, 0, 0)
+    ToggleWin.Text = AutoWinAtivado and "WIN ATIVADO" or "AUTO WIN"
+end)
+
+-- ====================== SISTEMA DE SPAM ======================
+RunService.Heartbeat:Connect(function()
+    task.wait(Intervalo)
+
+    -- Auto Farm Force
+    if AutoFarmAtivado then
+        local ev = ReplicatedStorage:FindFirstChild("Event")
+        if ev then
+            local train = ev:FindFirstChild("Train")
+            if train then train:FireServer(unpack(ArgsAutoFarm)) end
+        end
+    end
+
+    -- Auto Win
+    if AutoWinAtivado then
+        local ev = ReplicatedStorage:FindFirstChild("Event")
+        if ev then
+            local win = ev:FindFirstChild("WinGain")
+            if win then win:FireServer(unpack(ArgsAutoWin)) end
+        end
+    end
+end)
